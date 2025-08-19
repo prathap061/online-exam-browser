@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Terminated</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #000;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bg-gif {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .container {
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .icon {
+            font-size: 80px;
+            color: #ff4d4d;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        h2 {
+            color: #ff4d4d;
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        p {
+            font-size: 18px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .score {
+            font-size: 28px;
+            font-weight: 600;
+            margin: 25px 0;
+            color: #ff4d4d;
+        }
+        
+        .contact {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: rgba(255, 77, 77, 0.2);
+            color: #ff4d4d;
+            border: 1px solid #ff4d4d;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 77, 77, 0.4);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <img class="bg-gif" src="https://i.gifer.com/7VE.gif" alt="background animation">
+    
+    <div class="container">
+        <div class="icon">
+            <i class="fas fa-user-slash"></i>
+        </div>
+        
+        <h2>Exam Terminated</h2>
+        
+        <p><i class="fas fa-exclamation-triangle"></i> You were removed from the exam session due to prolonged absence from the camera.</p>
+        <p><i class="fas fa-video-slash"></i> Our system detected no presence for an extended period.</p>
+        
+        <div class="score">
+            <i class="fas fa-times-circle"></i> Final Score: 0
+        </div>
+        
+        <p>Please contact your instructor if you believe this was an error.</p>
+        
+        <a href="#" class="btn">
+            <i class="fas fa-envelope"></i> Contact Support
+        </a>
+        
+        <div class="contact">
+            <p><i class="fas fa-info-circle"></i> For assistance, email: proctor@example.com</p>
+        </div>
+    </div>
+</body>
+</html>

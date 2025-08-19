@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4bb543;
+            --warning-color: #ffcc00;
+            --danger-color: #f44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--light-color);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: rgba(33, 37, 41, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        h2, h3 {
+            color: var(--light-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #3a9e36;
+        }
+        
+        form {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .file-upload {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .file-upload-label {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .file-upload-label:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .file-name {
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .alert-success {
+            background-color: rgba(75, 181, 67, 0.2);
+            border-left: 4px solid var(--success-color);
+            color: #a5d6a7;
+        }
+        
+        .alert-danger {
+            background-color: rgba(244, 67, 54, 0.2);
+            border-left: 4px solid var(--danger-color);
+            color: #ef9a9a;
+        }
+        
+        .alert-warning {
+            background-color: rgba(255, 204, 0, 0.2);
+            border-left: 4px solid var(--warning-color);
+            color: #fff59d;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        .feature-card p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="btn btn-outline">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{{ url_for('view_results') }}" class="btn">
+                    <i class="fas fa-poll"></i> Exam Results
+                </a>
+            </div>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="messages">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {% if category == 'success' %}
+                    <i class="fas fa-check-circle"></i>
+                {% elif category == 'danger' %}
+                    <i class="fas fa-exclamation-circle"></i>
+                {% elif category == 'warning' %}
+                    <i class="fas fa-exclamation-triangle"></i>
+                {% endif %}
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <section>
+    <h2><i class="fas fa-file-upload"></i> Upload File to Extract Questions</h2>
+    <form action="{{ url_for('admin_dashboard') }}" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="pdf_file">Select File (PDF, DOCX, XLSX, CSV)</label>
+            <div class="file-upload">
+                <label for="pdf_file" class="file-upload-label">
+                    <i class="fas fa-file-upload"></i> Choose File
+                </label>
+                <span id="file-chosen" class="file-name">No file chosen</span>
+            </div>
+            <input type="file" id="pdf_file" name="pdf_file" accept=".pdf,.docx,.xlsx,.csv" required>
+        </div>
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-upload"></i> Upload
+        </button>
+    </form>
+</section>
+
+
+        <section>
+            <h3><i class="fas fa-cogs"></i> Management Tools</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4><i class="fas fa-book"></i> Manage Questions</h4>
+                    <p>View, edit, and organize all questions in the database.</p>
+                    <a href="#" class="btn" style="margin-top: 1rem;">
+                        <i class="fas fa-edit"></i> Edit Questions
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <h4><i class="fas fa-tags"></i> Manage Topics</h4>
+                    <p>Create and organize topics for better question categorization.</p>
+                    <a href="#" class="btn" style="margin-top: 1rem;">
+                        <i class="fas fa-folder"></i> Organize Topics
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <h4><i class="fas fa-users"></i> User Management</h4>
+                    <p>Manage user accounts, permissions, and access levels.</p>
+                    <a href="#" class="btn" style="margin-top: 1rem;">
+                        <i class="fas fa-user-cog"></i> Manage Users
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+   <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const fileInput = document.getElementById('pdf_file');
+        const fileChosen = document.getElementById('file-chosen');
+
+        fileInput.addEventListener('change', function () {
+            const file = this.files[0];
+            fileChosen.textContent = file ? file.name : 'No file chosen';
+        });
+    });
+</script>
+
+</body>
+</html>

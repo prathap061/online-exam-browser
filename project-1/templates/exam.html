@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ topic.name }} Exam</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4bb543;
+            --warning-color: #ffcc00;
+            --danger-color: #f44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .timer {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--danger-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+        
+        .question-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option-label:hover {
+            background-color: #e9ecef;
+        }
+        
+        .option-label input[type="radio"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #adb5bd;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .option-label input[type="radio"]:checked {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+        }
+        
+        .option-label input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        /* Webcam Container */
+        #webcam-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            background-color: white;
+        }
+        
+        #webcam-container h2 {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        #webcam {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Calculator */
+        #calculator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            z-index: 100;
+            width: 250px;
+        }
+        
+        #calculator h2 {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        #calc-display {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 1rem;
+            text-align: right;
+            padding: 0.5rem;
+            font-size: 1.2rem;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+        
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .calc-buttons button {
+            height: 40px;
+            border: none;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .calc-buttons button:hover {
+            background-color: #e9ecef;
+        }
+        
+        .calc-buttons button.operator {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .calc-buttons button.operator:hover {
+            background-color: #3aa8d8;
+        }
+        
+        .calc-buttons button.equals {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .calc-buttons button.equals:hover {
+            background-color: #3a9e36;
+        }
+        
+        .calc-buttons button.clear {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .calc-buttons button.clear:hover {
+            background-color: #d32f2f;
+        }
+        
+        /* Submit Button */
+        #recordSubmitBtn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        #recordSubmitBtn:hover {
+            background-color: #3a9e36;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Back link */
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Alert messages */
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .alert-success {
+            background-color: rgba(75, 181, 67, 0.2);
+            border-left: 4px solid var(--success-color);
+            color: #2e7d32;
+        }
+        
+        .alert-danger {
+            background-color: rgba(244, 67, 54, 0.2);
+            border-left: 4px solid var(--danger-color);
+            color: #c62828;
+        }
+        
+        .alert-warning {
+            background-color: rgba(255, 204, 0, 0.2);
+            border-left: 4px solid var(--warning-color);
+            color: #f57f17;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #webcam-container, #calculator {
+                position: static;
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+            
+            .timer {
+                position: static;
+                margin-bottom: 1rem;
+                display: inline-block;
+            }
+            
+            body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="timer" id="timer">Time left: 3:00</div>
+
+    <div class="container">
+        <h1><i class="fas fa-file-alt"></i> {{ topic.name }} Exam</h1>
+
+        <form id="examForm" method="POST" action="{{ url_for('show_exam', topic_id=topic.id) }}">
+            {% for question in questions %}
+                <div class="question-card">
+                    <p class="question-text">Q{{ loop.index }}. {{ question.question_text }}</p>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="question_{{ question.id }}" value="A" required>
+                            <span>{{ question.option_1 }}</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question_{{ question.id }}" value="B">
+                            <span>{{ question.option_2 }}</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question_{{ question.id }}" value="C">
+                            <span>{{ question.option_3 }}</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="question_{{ question.id }}" value="D">
+                            <span>{{ question.option_4 }}</span>
+                        </label>
+                    </div>
+                </div>
+            {% endfor %}
+            <input type="hidden" name="start_time" id="start_time">
+            <button type="submit" style="display:none;" id="submitBtn">Submit Exam</button>
+        </form>
+
+        <button id="recordSubmitBtn"><i class="fas fa-paper-plane"></i> Submit Exam</button>
+
+        <a href="{{ url_for('user_dashboard') }}" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+
+    <!-- Webcam Feed Section -->
+    <div id="webcam-container">
+        <h2><i class="fas fa-video"></i> Webcam Feed</h2>
+         <img src="{{ url_for('video_feed') }}" width="340" height="250">
+    </div>
+
+    <!-- Calculator Section -->
+    <div id="calculator">
+        <h2><i class="fas fa-calculator"></i> Calculator</h2>
+        <input type="text" id="calc-display" disabled>
+        <div class="calc-buttons">
+            <button onclick="addToDisplay('7')">7</button>
+            <button onclick="addToDisplay('8')">8</button>
+            <button onclick="addToDisplay('9')">9</button>
+            <button class="operator" onclick="addToDisplay('+')">+</button>
+            <button onclick="addToDisplay('4')">4</button>
+            <button onclick="addToDisplay('5')">5</button>
+            <button onclick="addToDisplay('6')">6</button>
+            <button class="operator" onclick="addToDisplay('-')">-</button>
+            <button onclick="addToDisplay('1')">1</button>
+            <button onclick="addToDisplay('2')">2</button>
+            <button onclick="addToDisplay('3')">3</button>
+            <button class="operator" onclick="addToDisplay('*')">×</button>
+            <button onclick="addToDisplay('0')">0</button>
+            <button onclick="addToDisplay('.')">.</button>
+            <button class="equals" onclick="calculateResult()">=</button>
+            <button class="operator" onclick="addToDisplay('/')">÷</button>
+            <button class="clear" onclick="clearDisplay()">C</button>
+        </div>
+    </div>
+
+   <script>
+let isTabLocked = true; // Flag to track if tab is locked
+
+// Capture the start time when the exam page is loaded
+document.getElementById('start_time').value = new Date().getTime() / 1000;
+
+// Set timer for 3 minutes (180 seconds)
+let timerDuration = 30;
+const timerElement = document.getElementById('timer');
+
+function startTimer() {
+    let remainingTime = timerDuration;
+    const timerInterval = setInterval(function () {
+        let minutes = Math.floor(remainingTime / 60);
+        let seconds = remainingTime % 60;
+        timerElement.innerText = `Time left: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+        // Change color when time is running low
+        if (remainingTime <= 30) {
+            timerElement.style.backgroundColor = '#ff6b6b';
+        }
+
+        if (remainingTime <= 0) {
+            clearInterval(timerInterval);
+            alert("Time's up! Submitting your exam.");
+            document.getElementById('examForm').submit(); // Auto-submit form after 3 minutes
+        } else {
+            remainingTime--;
+        }
+    }, 1000);
+}
+
+// Start the timer as soon as the page loads
+window.onload = function() {
+    startTimer();
+    enterFullscreen(); // Enter fullscreen mode on exam start
+};
+
+// ** Screen Recording Logic **
+let mediaRecorder;
+let recordedChunks = [];
+
+async function startScreenRecording() {
+    try {
+        const stream = await navigator.mediaDevices.getDisplayMedia({ 
+            video: { mediaSource: "screen" },
+            audio: false
+        });
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = function (event) {
+            if (event.data.size > 0) {
+                recordedChunks.push(event.data);
+            }
+        };
+
+        mediaRecorder.onstop = function () {
+            const blob = new Blob(recordedChunks, { type: 'video/webm' });
+            const formData = new FormData();
+            formData.append('screen_record', blob, 'screen_record.webm');
+
+            // Send the recording to the server
+            fetch('/upload_screen_record', {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                console.log('Screen recording uploaded successfully.');
+            }).catch(error => {
+                console.error('Error uploading screen recording:', error);
+            });
+        };
+
+        mediaRecorder.start(1000); // Collect data every second
+
+        // Handle when user stops sharing their screen
+        stream.getVideoTracks()[0].onended = function() {
+            mediaRecorder.stop();
+        };
+    } catch (err) {
+        console.error('Error starting screen recording:', err);
+    }
+}
+
+
+
+// Prevent the user from switching tabs
+document.addEventListener('visibilitychange', function () {
+    if (document.hidden && isTabLocked) {
+        alert("Tab switch detected! Submitting your exam.");
+        document.getElementById("examForm").submit(); // Submit the form if the tab is switched
+    }
+});
+
+// Lock the tab in fullscreen mode and alert if exited
+document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement && isTabLocked) {
+        alert("Do not exit fullscreen mode! Submitting your exam.");
+        document.getElementById("examForm").submit(); // Submit the form if fullscreen is exited
+    }
+});
+
+// Handle manual submission
+document.getElementById('recordSubmitBtn').addEventListener('click', function() {
+    if (confirm('Are you sure you want to submit your exam?')) {
+        // Stop screen recording when the user manually submits
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+            mediaRecorder.stop();
+        }
+
+        // Show the hidden submit button and click it to submit the exam form
+        document.getElementById('submitBtn').click();
+    }
+});
+
+// Start recording and camera when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    startScreenRecording();
+    openCamera();
+});
+
+// Fullscreen detection (initially try to force fullscreen)
+function enterFullscreen() {
+    if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(err => {
+            console.error('Error attempting to enable fullscreen:', err);
+        });
+    }
+}
+
+// Try to enter fullscreen when page loads
+window.addEventListener('load', function() {
+    enterFullscreen();
+});
+
+// Ensure tab is locked at all times
+window.addEventListener('beforeunload', function(e) {
+    if (isTabLocked) {
+        e.preventDefault();
+        e.returnValue = 'Are you sure you want to leave the exam? Your progress may be lost.';
+    }
+});
+
+document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement && isTabLocked) {
+        alert("You exited fullscreen! Re-entering...");
+        enterFullscreen();
+        document.getElementById("examForm").submit(); // optional strict enforcement
+    }
+});
+
+function enterFullscreen() {
+    return new Promise((resolve, reject) => {
+        if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen()
+                .then(resolve)
+                .catch(err => {
+                    console.error('Error attempting fullscreen:', err);
+                    alert('Fullscreen is required to start the exam.');
+                    reject(err);
+                });
+        } else {
+            alert('Fullscreen API is not supported in your browser.');
+            reject();
+        }
+    });
+}
+
+ function addToDisplay(value) {
+            document.getElementById('calc-display').value += value;
+        }
+
+        function clearDisplay() {
+            document.getElementById('calc-display').value = '';
+        }
+
+        function calculateResult() {
+            try {
+                let expression = document.getElementById('calc-display').value;
+                // Replace × and ÷ with * and / for eval
+                expression = expression.replace(/×/g, '*').replace(/÷/g, '/');
+                let result = eval(expression);
+                document.getElementById('calc-display').value = result;
+            } catch (error) {
+                document.getElementById('calc-display').value = 'Error';
+                setTimeout(clearDisplay, 1000);
+            }
+        }
+
+
+ let warningTriggered = false;
+    let warningsShown = 0;
+
+    setInterval(() => {
+        fetch('/face_warning_count')
+            .then(response => response.json())
+            .then(data => {
+                const count = data.no_face_count;
+
+                if (count > warningsShown && count <= 3) {
+                    warningsShown = count;
+                    alert(`Warning ${count}/3: Your face is not visible. Please stay in front of the camera.`);
+                }
+
+                if (count >= 4 && !warningTriggered) {
+                    warningTriggered = true;
+                    alert("You have been removed from the exam for not being visible.");
+                    window.location.href = "/exam_kicked";
+                }
+            });
+    }, 1000);
+
+</script>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="container">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            {% if category == 'success' %}
+                <i class="fas fa-check-circle"></i>
+            {% elif category == 'danger' %}
+                <i class="fas fa-exclamation-circle"></i>
+            {% elif category == 'warning' %}
+                <i class="fas fa-exclamation-triangle"></i>
+            {% endif %}
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+</body>
+</html>

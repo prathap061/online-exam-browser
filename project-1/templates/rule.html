@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Exam Instructions</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .overlay {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #2980b9;
+            margin-top: 25px;
+        }
+
+        .rules-list {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .rules-list li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .warning {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .important {
+            background-color: #fffacd;
+            padding: 15px;
+            border-left: 4px solid #f1c40f;
+            margin: 20px 0;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .start-btn {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .start-btn:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
+        .face-detection-box {
+            border: 2px dashed #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .overlay {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="overlay">
+        <h1><i class="icon fas fa-graduation-cap"></i>Online Examination Instructions</h1>
+        
+        <div class="important">
+            <p><i class="fas fa-exclamation-triangle"></i> <strong>Important:</strong> Please read all instructions carefully before starting the exam. Violation of any rules may result in exam termination.</p>
+        </div>
+        
+        <h2><i class="icon fas fa-list-ol"></i>Exam Rules & Guidelines</h2>
+        <ul class="rules-list">
+            <li><i class="fas fa-check-circle"></i> You must enable <strong>fullscreen mode</strong> to begin the exam.</li>
+            <li><i class="fas fa-check-circle"></i> <strong class="warning">Face detection</strong> will be active throughout the exam to verify your identity.</li>
+            <li><i class="fas fa-check-circle"></i> The system will issue <strong class="warning">3 warnings</strong> for any suspicious activity before ending your exam session.</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Screen recording</strong> will be enabled during the entire exam duration.</li>
+            <li><i class="fas fa-check-circle"></i> <strong class="warning">Do not switch tabs or applications</strong> during the exam - this will trigger a warning.</li>
+            <li><i class="fas fa-check-circle"></i> The exam will automatically <strong>end the section</strong> if multiple violations are detected.</li>
+            <li><i class="fas fa-check-circle"></i> Ensure you have a stable internet connection throughout the exam duration.</li>
+            <li><i class="fas fa-check-circle"></i> Use of any external devices (phones, tablets, etc.) is strictly prohibited.</li>
+            <li><i class="fas fa-check-circle"></i> The exam environment should be quiet and well-lit for proper face detection.</li>
+            <li><i class="fas fa-check-circle"></i> All answers are final once submitted - you cannot return to previous questions.</li>
+        </ul>
+        
+        <div class="face-detection-box">
+            <h3><i class="fas fa-user-circle"></i> Face Detection Requirements</h3>
+            <p>Please ensure your face is clearly visible to your webcam with proper lighting. Avoid wearing hats, sunglasses, or anything that obscures your face.</p>
+        </div>
+        
+        <h2><i class="icon fas fa-clock"></i>Technical Requirements</h2>
+        <ul class="rules-list">
+            <li><i class="fas fa-check-circle"></i> Latest version of Chrome or Firefox browser</li>
+            <li><i class="fas fa-check-circle"></i> Webcam with minimum 720p resolution</li>
+            <li><i class="fas fa-check-circle"></i> Microphone for potential identity verification</li>
+            <li><i class="fas fa-check-circle"></i> Minimum internet speed of 2 Mbps</li>
+        </ul>
+        
+        <div class="btn-container">
+    <a href="/user_dashboard" class="start-btn"><i class="fas fa-play"></i> Start Exam</a>
+</div>
+    </div>
+
+    <script>
+        function startExam() {
+            // This would typically trigger fullscreen mode and start monitoring
+            alert("Exam is starting. Please ensure you meet all requirements before proceeding.");
+            // In a real implementation, you would enable fullscreen and start monitoring here
+            // document.documentElement.requestFullscreen();
+            // startFaceDetection();
+            // startScreenRecording();
+        }
+    </script>
+</body>
+</html>
